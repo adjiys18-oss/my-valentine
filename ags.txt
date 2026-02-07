@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-image: url('https://images.unsplash.com/photo-1490750967868-58cb75069ed6?q=80&w=1920&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: background-image 0.8s ease-in-out;
+            overflow-x: hidden;
+        }
+
+        /* Overlay gelap tipis agar gambar background tidak terlalu terang */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.1);
+            z-index: -1;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9); 
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 20, 147, 0.2);
+            max-width: 85%;
+            width: 450px;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive; 
+            color: #ff1493; 
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            font-weight: bold; /* Bold sesuai permintaan */
+            line-height: 1.4;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-weight: 600;
+        }
+
+        #yesBtn {
+            background-color: #ff69b4;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+        }
+
+        #noBtn {
+            background-color: #f0f0f0;
+            color: #555;
+        }
+
+        /* Tampilan Setelah Klik Yes */
+        #success-screen {
+            display: none;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .success-content {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 25px;
+            margin: 40px auto;
+            border-radius: 30px;
+            max-width: 600px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .yeay-text {
+            font-family: 'Pacifico', cursive;
+            color: #ff1493;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .poem {
+            font-size: 1.05rem;
+            line-height: 2;
+            color: #444;
+            font-style: italic;
+            white-space: pre-line;
+        }
+
+        /* Animasi */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container floating" id="question-card">
+        <h1>Will you be my valentine?</h1>
+        <div class="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div id="success-screen">
+        <div class="success-content">
+            <h2 class="yeay-text">YEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAY MAU! ❤️</h2>
+            
+            <div class="poem">
+                Terima kasih sudah ada di setiap halaman hariku,
+                Menjadikan cerita biasa menjadi sesuatu yang rindu.
+                Setiap tawa dan konyolnya cerita yang kita bagi,
+                Adalah alasan kenapa aku ingin mencintai lagi dan lagi.
+
+                Terima kasih telah menemani langkah sederhana ini,
+                Mengubah hari yang sepi menjadi penuh warna-warni.
+                Tetaplah di sini, menjadi teman terbaikku,
+                Karena duniaku jauh lebih indah saat ada kamu.
+                
+                — Happy Valentine's Day! 🌹 —
+            </div>
+        </div>
+        <div style="height: 100px;"></div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionCard = document.getElementById('question-card');
+        const successScreen = document.getElementById('success-screen');
+        const body = document.body;
+
+        let scaleSize = 1;
+
+        // Jika klik NO, tombol YES membesar 2x lipat
+        noBtn.addEventListener('click', () => {
+            scaleSize *= 2;
+            yesBtn.style.transform = `scale(${scaleSize})`;
+            
+            // Geser sedikit tombol no agar terasa "kabur"
+            const x = Math.random() * 50 - 25;
+            const y = Math.random() * 50 - 25;
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;
+        });
+
+        // Jika klik YES
+        yesBtn.addEventListener('click', () => {
+            // Sembunyikan pertanyaan
+            questionCard.style.display = 'none';
+
+            // Ganti background jadi buket bunga (Sesuai request)
+            body.style.backgroundImage = "url('https://images.unsplash.com/photo-1563241527-3004b7be0ee0?q=80&w=1920&auto=format&fit=crop')";
+            
+            // Atur layout agar bisa scroll ke puisi
+            body.style.height = 'auto';
+            body.style.minHeight = '100vh';
+            body.style.justifyContent = 'flex-start';
+
+            // Tampilkan puisi
+            successScreen.style.display = 'block';
+            
+            // Scroll halus ke arah puisi
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
